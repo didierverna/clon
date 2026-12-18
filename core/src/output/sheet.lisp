@@ -653,10 +653,10 @@ than the currently available right margin."
     "Print CHAR on SHEET with the current face."
     (print-help-spec sheet (make-string 1 :initial-element char)))
   ;; #### PORTME.
-  ;; ECL, CLISP and Allegro don't have a SIMPLE-VECTOR class, so we use just
+  ;; ECL, CLISP, Allegro and Miser don't have a SIMPLE-VECTOR class, so we use
   ;; VECTOR instead.
-  (:method (sheet (char-vector #+(or ecl clisp allegro) vector
-			       #-(or ecl clisp allegro) simple-vector))
+  (:method (sheet (char-vector #+(or ecl clisp allegro miser) vector
+			       #-(or ecl clisp allegro miser) simple-vector))
     "Print CHAR-VECTOR on SHEET with the current face."
     (print-help-spec sheet (coerce char-vector 'string)))
   (:method (sheet (string string))

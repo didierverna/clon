@@ -340,6 +340,8 @@ always the case. When used interactively, this depends on the underlying Lisp
 implementation. See appendix A.5 of the user manual for more information."
   ;; #### PORTME.
   #+sbcl sb-ext:*posix-argv*
+  #+miser (cons (first miser-sys:*command-line*)
+               (miser-sys:program-arguments))
   #+cmu (if (executablep)
 	  lisp::lisp-command-line-list
 	  (cons (car lisp::lisp-command-line-list)
@@ -380,6 +382,7 @@ implementation. See appendix A.5 of the user manual for more information."
      #+abcl      extensions:getenv
      #+allegro   system:getenv
      #+lispworks hcl:getenv
+     #+miser     miser-sys:getenv
      variable)))
 
 ;; #### NOTE: JAVA doesn't provide a way to set an environment variable. I've
@@ -396,7 +399,8 @@ implementation. See appendix A.5 of the user manual for more information."
   #+ecl       (ext:setenv variable value)
   #+clisp     (setf (ext:getenv variable) value)
   #+allegro   (excl.osi:putenv (concatenate 'string variable "=" value))
-  #+lispworks (setf (hcl:getenv variable) value))
+  #+lispworks (setf (hcl:getenv variable) value)
+  #+miser     (setf (miser-sys:getenv variable) value))
 
 ;; #### WARNING: retained only for backward compatibility.
 (defun exit (&optional (status 0))
@@ -410,7 +414,8 @@ This function is considered deprecated. Please use UIOP:QUIT instead."
   #+clisp     (ext:exit status)
   #+abcl      (extensions:exit :status status)
   #+allegro   (excl:exit status :quiet t)
-  #+lispworks (lispworks:quit :status status))
+  #+lispworks (lispworks:quit :status status)
+  #+miser     (miser-sys:exit :code status))
 
 (defmacro dump (name function &rest args)
   "Dump a standalone executable named NAME starting with FUNCTION.
