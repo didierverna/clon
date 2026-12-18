@@ -1,3 +1,6 @@
+## Unreleased
+- Support Miser in Clon core, including option parsing and help output.
+
 ## Version 1.0b27
 - The demo programs are now fully qualified with a `net.didierverna.clon.demo`
   prefix. This avoids polluting global namespaces and makes Quickref find

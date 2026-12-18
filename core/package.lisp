@@ -41,6 +41,7 @@
 		#+abcl      :mop
 		#+allegro   :mop
 		#+lispworks :clos
+		#+miser     :miser-mop
 		:class-slots :slot-definition-name :validate-superclass)
   (:export
     ;; From the :net.didierverna.clon.setup package:
