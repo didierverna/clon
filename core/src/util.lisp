@@ -340,6 +340,9 @@ always the case. When used interactively, this depends on the underlying Lisp
 implementation. See appendix A.5 of the user manual for more information."
   ;; #### PORTME.
   #+sbcl sb-ext:*posix-argv*
+  ;; *COMMAND-LINE* includes the executable name and can also include Miser's
+  ;; own options and the script path. PROGRAM-ARGUMENTS has only the
+  ;; application's arguments, so prepend the executable name here.
   #+miser (cons (first miser-sys:*command-line*)
                (miser-sys:program-arguments))
   #+cmu (if (executablep)
